@@ -119,7 +119,7 @@ function drawCard(canvas, { session, summary, result: r, gameClockAt }) {
 
   // Footer
   ctx.fillStyle = C.muted; ctx.font = '400 15px "Barlow"';
-  ctx.fillText('Fan Pulse  |  pulse read by webcam with Presage SmartSpectra  |  for fun, not a medical device', 56, H - 28);
+  ctx.fillText('Clutchbeat  |  pulse read by webcam with Presage SmartSpectra  |  for fun, not a medical device', 56, H - 28);
 }
 
 module.exports = { drawCard };

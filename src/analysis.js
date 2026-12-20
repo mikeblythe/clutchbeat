@@ -1,4 +1,4 @@
-// Fan Pulse analysis: pure functions shared by the app and the tests.
+// Clutchbeat analysis: pure functions shared by the app and the tests.
 // Turns raw camera readings + ESPN play-by-play into "the plays that got you".
 'use strict';
 
@@ -107,7 +107,7 @@ function findSpikes(series, { top = 5, minRise = 4, minGapMs = 90000, peakRadius
 
 // ---- sports -----------------------------------------------------------------
 
-// Every league Fan Pulse can follow, keyed by ESPN's league slug. `groups`
+// Every league Clutchbeat can follow, keyed by ESPN's league slug. `groups`
 // narrows college scoreboards to Division I (basketball) and FBS (football).
 const SPORTS = {
   'mens-college-basketball': { name: "Men's college basketball", path: 'basketball/mens-college-basketball', kind: 'basketball', groups: '50', college: true },

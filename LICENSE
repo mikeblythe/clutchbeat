@@ -20,6 +20,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-This license covers the Fan Pulse source in this repository. The Presage
+This license covers the Clutchbeat source in this repository. The Presage
 SmartSpectra SDK (@smartspectra/node-sdk) is installed from npm and is
 governed by its own license.

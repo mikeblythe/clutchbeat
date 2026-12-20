@@ -1,4 +1,4 @@
-// Fan Pulse renderer: live readout, game sync, and the post-game breakdown.
+// Clutchbeat renderer: live readout, game sync, and the post-game breakdown.
 'use strict';
 
 const {
@@ -10,7 +10,7 @@ const A = require('./analysis.js');
 const { drawCard } = require('./card.js');
 
 const ARKANSAS = '8';
-const fp = window.fanPulse;
+const fp = window.clutchbeat;
 const $ = (id) => document.getElementById(id);
 const invert = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [v, k]));
 const STATUS = invert(ProcessingStatus);
@@ -691,12 +691,12 @@ async function renderCard() {
   return canvas;
 }
 // Used by the screenshot helper in main.js to check the card without a save dialog.
-window.fanPulseCardPreview = async () => (await renderCard()).toDataURL('image/png');
+window.clutchbeatCardPreview = async () => (await renderCard()).toDataURL('image/png');
 
 async function saveCard() {
   const { session } = state.replay;
   const canvas = await renderCard();
-  const name = `fan-pulse-${(session.game?.label || 'game').replace(/[^A-Za-z0-9]+/g, '-').toLowerCase()}-${session.id.slice(0, 8)}.png`;
+  const name = `clutchbeat-${(session.game?.label || 'game').replace(/[^A-Za-z0-9]+/g, '-').toLowerCase()}-${session.id.slice(0, 8)}.png`;
   const saved = await fp.savePng(canvas.toDataURL('image/png'), name);
   if (saved) {
     const b = $('btn-card');

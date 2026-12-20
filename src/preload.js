@@ -7,7 +7,7 @@ require('@smartspectra/node-sdk/preload');
 
 const { contextBridge, ipcRenderer } = require('electron');
 
-contextBridge.exposeInMainWorld('fanPulse', {
+contextBridge.exposeInMainWorld('clutchbeat', {
   config: () => ipcRenderer.invoke('fp:config'),
   setConsent: (value) => ipcRenderer.invoke('fp:consent', !!value),
   schedule: (sport, teamId) => ipcRenderer.invoke('fp:schedule', sport, teamId),

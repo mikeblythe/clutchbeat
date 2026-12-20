@@ -1,4 +1,4 @@
-// Fan Pulse main process.
+// Clutchbeat main process.
 // Owns the window, the SmartSpectra IPC bridge, ESPN requests, and local session files.
 'use strict';
 
@@ -110,7 +110,7 @@ function registerIpc() {
     if (typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/png;base64,')) throw new Error('not a png');
     const win = BrowserWindow.fromWebContents(e.sender);
     const { canceled, filePath } = await dialog.showSaveDialog(win, {
-      defaultPath: path.join(app.getPath('pictures'), suggested || 'fan-pulse.png'),
+      defaultPath: path.join(app.getPath('pictures'), suggested || 'clutchbeat.png'),
       filters: [{ name: 'PNG image', extensions: ['png'] }],
     });
     if (canceled || !filePath) return null;
@@ -127,7 +127,7 @@ function createWindow() {
     minWidth: 1000,
     minHeight: 680,
     backgroundColor: '#0d0f12',
-    title: 'Fan Pulse',
+    title: 'Clutchbeat',
     webPreferences: {
       preload: path.join(__dirname, 'dist', 'preload.js'),
       contextIsolation: true,
@@ -154,7 +154,7 @@ function createWindow() {
           await new Promise((r) => setTimeout(r, 4000));
         }
         if (process.env.FAN_PULSE_CARD) {
-          const url = await win.webContents.executeJavaScript('window.fanPulseCardPreview()');
+          const url = await win.webContents.executeJavaScript('window.clutchbeatCardPreview()');
           fs.writeFileSync(process.env.FAN_PULSE_CARD, Buffer.from(url.slice(22), 'base64'));
         }
         const img = await win.webContents.capturePage();
