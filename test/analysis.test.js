@@ -60,9 +60,21 @@ test('toSeries buckets readings and drops impossible values', () => {
 });
 
 test('readings over 110 are capped and flagged, not trusted', () => {
-  const s = A.toSeries([[0, 100, 1, null], [2000, 128, 1, null]], 2000, 1);
-  assert.deepEqual(s.pulse, [100, 110]);
-  assert.deepEqual(s.over, [false, true]);
+  const s = A.toSeries([[0, 100, 1, null], [2000, 128, 1, null], [4000, 125, 1, null]], 2000, 1);
+  assert.deepEqual(s.pulse, [100, 110, 110]);
+  assert.deepEqual(s.over, [false, true, true]);
+});
+
+test('one stray reading past 110 is capped but not flagged', () => {
+  // Real 12-22 glitch: a single 119.67 between readings in the low 90s.
+  const s = A.toSeries([[0, 93, 1, null], [2000, 119.67, 1, null], [4000, 93, 1, null]], 2000, 1);
+  assert.deepEqual(s.pulse, [93, 110, 93]);
+  assert.deepEqual(s.over, [false, false, false]);
+  const samples = [];
+  for (let t = 0; t < 600000; t += 1000) samples.push([t, t === 300000 ? 119.67 : 85, 1, null]);
+  const r = A.analyze({ samples, marks: [], game: {} }, null);
+  assert.equal(r.stats.overRange, false);
+  assert.ok(r.stats.peak < 110);
 });
 
 test('a spike that ran past 110 is marked capped', () => {

@@ -8,6 +8,10 @@
 const PULSE_MIN = 40;
 const PULSE_RELIABLE_MAX = 110;
 const PULSE_MAX = 220;
+// Being "past 110" has to last this long. One stray reading (the camera loses
+// your face for a frame and guesses 119 between two 93s) shouldn't turn the
+// whole game's peak into "110+".
+const OVER_MIN_MS = 4000;
 
 function median(values) {
   if (!values.length) return null;
@@ -39,6 +43,15 @@ function toSeries(samples, stepMs = 2000, smoothBuckets = 5) {
       pSum[i] += Math.min(p, PULSE_RELIABLE_MAX); pCnt[i]++;
     }
     if (typeof b === 'number' && b > 0 && b < 80) { bSum[i] += b; bCnt[i]++; }
+  }
+  // Keep the over-110 flag only on runs of consecutive buckets that last OVER_MIN_MS.
+  const minRun = Math.max(1, Math.ceil(OVER_MIN_MS / stepMs));
+  for (let i = 0; i < n; ) {
+    if (!over[i]) { i++; continue; }
+    let j = i;
+    while (j < n && over[j]) j++;
+    if (j - i < minRun) over.fill(0, i, j);
+    i = j;
   }
   const rawP = [], rawB = [];
   for (let i = 0; i < n; i++) {
