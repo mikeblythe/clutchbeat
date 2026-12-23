@@ -393,6 +393,14 @@ function scoreLine(play, fanIsHome) {
   return `${fan}-${opp}`;
 }
 
+// Is ESPN done with this game? Only a final summary is safe to keep and reuse:
+// a game in progress keeps adding plays, so a copy saved at halftime would leave
+// every later reading with no plays to line up against.
+function isFinal(summary) {
+  const type = summary?.header?.competitions?.[0]?.status?.type;
+  return !!type && (type.completed === true || type.state === 'post');
+}
+
 // Full post-game breakdown.
 function analyze(session, summary, { adjustMs = 0 } = {}) {
   const sport = sportOf(session.game?.sport);
@@ -449,5 +457,5 @@ module.exports = {
   PULSE_MIN, PULSE_RELIABLE_MAX, PULSE_MAX,
   SPORTS, KINDS, DEFAULT_SPORT, sportOf, kindOf,
   median, mean, toSeries, baselineAt, findSpikes,
-  normalizePlays, gameStartWall, tvDelayFromTipoff, scorePlay, playsForMoment, scoreLine, analyze,
+  normalizePlays, gameStartWall, tvDelayFromTipoff, scorePlay, playsForMoment, scoreLine, isFinal, analyze,
 };

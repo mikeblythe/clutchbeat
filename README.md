@@ -38,7 +38,7 @@ The pulse reading works for anything you watch. The league list is what Clutchbe
 
 ## How the matching works
 
-1. Readings come off the SDK as timestamped pulse and breathing values. They get bucketed every 2 seconds and lightly smoothed. SmartSpectra's pulse model is rated for 40 to 110 bpm, so readings under 40 are dropped, and readings over 110 are capped and shown as "110+" instead of a number the model can't stand behind.
+1. Readings come off the SDK as timestamped pulse and breathing values. They get bucketed every 2 seconds and lightly smoothed. SmartSpectra's pulse model is rated for 40 to 110 bpm, so readings under 40 are dropped, and readings over 110 are capped and shown as "110+" instead of a number the model can't stand behind. It only counts as 110+ if you stay up there for at least 4 seconds, so one bad camera frame can't do it.
 2. Your "normal" at any moment is the median of the previous 3 minutes, skipping the most recent 20 seconds so a spike can't raise its own bar.
 3. A spike is a local peak at least 4 bpm over that normal. Peaks closer than 90 seconds count as one moment.
 4. Every ESPN play carries a real-world timestamp. Clutchbeat shifts those by your TV delay (from the start tap) to get "when you saw it." Each sport's feed is read into the same play list first:
@@ -111,7 +111,7 @@ test/              node:test suite for the analysis
 ## Known limits
 
 - Heart rate is estimated from video, so motion, low light, and turning away all cost signal. The signal indicator shows when the SDK is locked on.
-- The pulse model is rated for 40 to 110 bpm. A really tense finish can go past that, and Clutchbeat shows those moments as 110+.
+- The pulse model is rated for 40 to 110 bpm. A really tense finish can go past that, and Clutchbeat shows those moments as 110+ (at least 4 seconds past 110; a single stray reading is capped but not flagged).
 - One person per camera, per the SDK.
 - ESPN timestamps are close but not exact. The start tap plus the nudge slider usually line things up within a few seconds.
 - Soccer commentary times are estimated from the match clock (see How the matching works). Goals and cards use ESPN's real timestamps.

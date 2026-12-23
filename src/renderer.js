@@ -490,7 +490,11 @@ async function openReplay(id) {
     const key = `${sport}:${eventId}`;
     summary = state.summaryCache.get(key) || null;
     if (!summary) {
-      try { summary = await fp.summary(sport, eventId); state.summaryCache.set(key, summary); } catch { summary = null; }
+      try {
+        summary = await fp.summary(sport, eventId);
+        // Keep only finished games; a live game's play-by-play goes stale.
+        if (A.isFinal(summary)) state.summaryCache.set(key, summary);
+      } catch { summary = null; }
     }
   }
   state.replay = { session, summary, result: null, adjustMs: session.adjustMs || 0 };

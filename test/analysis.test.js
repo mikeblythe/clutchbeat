@@ -295,3 +295,24 @@ test('hockey ignores faceoffs and ranks a goal over a shot', () => {
   assert.equal(plays[2].big, true);
   assert.equal(A.playsForMoment(plays, T0 + 40000).headline.id, 'g');
 });
+
+test('isFinal only trusts a finished game', () => {
+  const at = (type) => ({ header: { competitions: [{ status: { type } }] } });
+  assert.equal(A.isFinal(at({ state: 'post', completed: true })), true);
+  assert.equal(A.isFinal(at({ state: 'in', completed: false })), false, 'game in progress');
+  assert.equal(A.isFinal(at({ state: 'pre', completed: false })), false);
+  assert.equal(A.isFinal(null), false);
+  assert.equal(A.isFinal({}), false);
+});
+
+test('a play-by-play saved at halftime would blank out a second-half session', () => {
+  // Why live summaries are not cached: with only 1st-half plays, every 2nd-half
+  // reading falls after the last play, so the replay has nothing to show.
+  const full = fakeSummary();
+  const half = { ...full, plays: full.plays.filter((p) => p.period.number === 1) };
+  const samples = [];
+  for (let t = T0 + 200 * 20000; t < T0 + 280 * 20000; t += 1000) samples.push([t, 80, 1, null]);
+  const session = { samples, marks: [], game: { sport: 'mens-college-basketball', fanTeamId: '8' } };
+  assert.ok(A.analyze(session, full).stats.minutes > 0);
+  assert.equal(A.analyze(session, half).stats.minutes, 0);
+});
